@@ -106,7 +106,7 @@ export default function SainAmjadPage() {
     () => spendLines.reduce((sum, row) => sum + Number(row.amount || 0), 0),
     [spendLines]
   );
-  const remainingTotal = addTotal - spentFromAdds;
+  const remainingTotal = addTotal - removeTotal;
 
   const openModal = (mode: SainAmjadEntryType) => {
     setModalMode(mode);
@@ -295,7 +295,7 @@ export default function SainAmjadPage() {
                 remainingTotal < 0 ? "text-red-700/80" : "text-blue-700/80"
               }`}
             >
-              Total add minus spend lines
+              Total add minus total remove
             </p>
           </div>
         </div>
