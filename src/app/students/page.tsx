@@ -443,12 +443,18 @@ function StudentsPageContent() {
 
   const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to delete this student?")) return;
-    const { error } = await supabase.from("students").delete().eq("id", id);
+    const { error } = await supabase.rpc("delete_student_anytime", { p_student_id: id });
     if (!error) {
       fetchStudents();
-    } else {
-      alert(error.message);
+      return;
     }
+    if (/could not find the function|schema cache/i.test(error.message)) {
+      const { error: fallbackError } = await supabase.from("students").delete().eq("id", id);
+      if (!fallbackError) fetchStudents();
+      else alert(fallbackError.message);
+      return;
+    }
+    alert(error.message);
   };
 
   const messStudentCount = useMemo(

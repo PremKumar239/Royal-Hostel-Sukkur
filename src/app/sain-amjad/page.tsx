@@ -106,6 +106,7 @@ export default function SainAmjadPage() {
     () => spendLines.reduce((sum, row) => sum + Number(row.amount || 0), 0),
     [spendLines]
   );
+  const remainingTotal = addTotal - spentFromAdds;
 
   const openModal = (mode: SainAmjadEntryType) => {
     setModalMode(mode);
@@ -246,7 +247,7 @@ export default function SainAmjadPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="flex h-full flex-col rounded-xl border border-emerald-200 bg-emerald-50 p-4 shadow-sm">
             <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
               Total add
@@ -266,6 +267,36 @@ export default function SainAmjadPage() {
               {formatCurrency(removeTotal, "PKR")}
             </p>
             <p className="mt-auto pt-1 text-xs text-red-700/80">Amount you gave to Sain Amjad</p>
+          </div>
+          <div
+            className={`flex h-full flex-col rounded-xl border p-4 shadow-sm ${
+              remainingTotal < 0
+                ? "border-red-200 bg-red-50"
+                : "border-blue-200 bg-blue-50"
+            }`}
+          >
+            <span
+              className={`text-[10px] font-bold uppercase tracking-wider ${
+                remainingTotal < 0 ? "text-red-700" : "text-blue-700"
+              }`}
+            >
+              Remaining
+            </span>
+            <p
+              className={`mt-1 text-2xl font-bold ${
+                remainingTotal < 0 ? "text-red-800" : "text-blue-900"
+              }`}
+            >
+              {remainingTotal < 0 ? "-" : ""}
+              {formatCurrency(Math.abs(remainingTotal), "PKR")}
+            </p>
+            <p
+              className={`mt-auto pt-1 text-xs ${
+                remainingTotal < 0 ? "text-red-700/80" : "text-blue-700/80"
+              }`}
+            >
+              Total add minus spend lines
+            </p>
           </div>
         </div>
 
